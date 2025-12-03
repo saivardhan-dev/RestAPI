@@ -8,10 +8,10 @@ import java.net.InetSocketAddress;
 
 public class Main{
     public static void main(String[] args) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080),0);
 
-        server.createContext("/hello", new HelloHandler());
-        server.createContext("/user", new UserHandler());
+        HttpServer server = HttpServer.create(new InetSocketAddress(8080),0);
+        server.createContext("/Hola",new HelloUser());
+        server.createContext("/Account", new AccountHandler());
 
         server.setExecutor(null);
         server.start();
@@ -20,22 +20,48 @@ public class Main{
     }
 }
 
-class HelloHandler implements HttpHandler {
+class HelloUser implements HttpHandler {
+    @Override
     public void handle(HttpExchange t) throws IOException {
-        String response = "Hello World!";
-        t.sendResponseHeaders(200, response.length());
+        String response = "Hola User!";
+        t.sendResponseHeaders(200,response.length());
         OutputStream os = t.getResponseBody();
         os.write(response.getBytes());
         os.close();
     }
 }
 
-class UserHandler implements HttpHandler {
+class AccountHandler implements HttpHandler {
+    @Override
     public void handle(HttpExchange t) throws IOException {
-        String response = "Hello User!";
+        String method = t.getRequestMethod();
+        String response;
+
+        switch (method) {
+            case "POST":
+                response = "Account created (POST)";
+                break;
+            case "GET":
+                response = "Account details (GET)";
+                break;
+            case "PUT":
+                response = "Account details (PUT)";
+                break;
+            case "DELETE":
+                response = "Account details (DELETE)";
+                break;
+            default:
+                response = "Method not allowed: " + method;
+                t.sendResponseHeaders(405, response.length());
+                try (OutputStream os = t.getResponseBody()) {
+                    os.write(response.getBytes());
+                }
+                return;
+        }
         t.sendResponseHeaders(200, response.length());
-        OutputStream os = t.getResponseBody();
-        os.write(response.getBytes());
-        os.close();
+        try (OutputStream os = t.getResponseBody()) {
+            os.write(response.getBytes());
+        }
     }
 }
+
