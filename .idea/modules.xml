@@ -5,6 +5,7 @@
       <module fileurl="file://$PROJECT_DIR$/BankSystem/BankSystem.iml" filepath="$PROJECT_DIR$/BankSystem/BankSystem.iml" />
       <module fileurl="file://$PROJECT_DIR$/PlaywithRestApi/PlaywithRestApi.iml" filepath="$PROJECT_DIR$/PlaywithRestApi/PlaywithRestApi.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/RestAPI.iml" filepath="$PROJECT_DIR$/.idea/RestAPI.iml" />
+      <module fileurl="file://$PROJECT_DIR$/RestApiCalls/RestApiCalls.iml" filepath="$PROJECT_DIR$/RestApiCalls/RestApiCalls.iml" />
     </modules>
   </component>
 </project>
